@@ -1,0 +1,44 @@
+/* Catálogos de publicações e manuais. Ajustes finos ficam nestas medidas. */
+:root{--catalog-cover-width:240px;--catalog-cover-height:348px;--catalog-column-gap:32px;--catalog-row-gap:48px}
+.books-sections{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:14px;padding-bottom:12px;color:var(--violeta);font-size:.9375rem}
+.books-sections a{min-height:44px;display:flex;align-items:center;text-decoration:none;border-bottom:3px solid transparent}
+.books-sections a:hover{border-color:var(--amarelo-marca)}
+.catalog-section{padding:24px 0 60px;scroll-margin-top:26px}
+.catalog-section:last-child{padding-bottom:78px}
+.catalog-heading{margin-bottom:30px;padding-bottom:17px;border-bottom:5px solid var(--amarelo-marca)}
+.catalog-heading h2{margin:0;color:var(--violeta-escuro);font:400 2rem/1.25 'Playfair Display',Georgia,serif}
+.catalog-heading p{margin:12px 0 0;color:var(--secundario);font-size:1rem;max-width:820px}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--catalog-row-gap) var(--catalog-column-gap)}
+.catalog-card{min-width:0;display:flex;flex-direction:column;padding-bottom:20px;border-bottom:1px solid var(--linha)}
+.catalog-track{display:flex;width:100%;min-width:0;height:calc(var(--catalog-cover-height) + 12px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c6afce transparent;overscroll-behavior-x:contain}
+.catalog-card[data-ready=true] .catalog-track{scrollbar-width:none}
+.catalog-card[data-ready=true] .catalog-track::-webkit-scrollbar{display:none}
+.catalog-track:focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+.catalog-cover.book-cover-link{flex:0 0 100%;width:100%;max-width:none;min-width:0;margin:0;padding:6px;display:flex;align-items:center;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+.catalog-cover:focus-visible{outline-offset:-3px}
+.catalog-cover .book-cover-window{width:min(100%,var(--catalog-cover-width),calc(var(--catalog-cover-height) * var(--cover-aspect,.69)))}
+.catalog-cover .book-cover-window img{width:100%;height:100%;object-fit:contain;left:0;top:0}
+.catalog-title{margin:18px 0 20px;flex:1;color:var(--violeta-escuro);font:400 1.125rem/1.4 'Playfair Display',Georgia,serif;overflow-wrap:break-word}
+.catalog-navigation{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-height:44px}
+.catalog-languages{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.catalog-languages button{flex:0 0 auto;min-width:36px;height:44px;padding:0 6px;line-height:1.2;border:1px solid var(--linha);background:transparent;color:var(--violeta);font-size:.875rem}
+.catalog-languages button[aria-pressed=true]{background:var(--amarelo-marca);border-color:var(--amarelo-marca);color:var(--violeta-escuro)}
+.catalog-single-language{font-size:.875rem;color:var(--secundario);padding-block:10px}
+.catalog-arrows{display:flex;gap:4px;flex-shrink:0}
+.catalog-arrows button{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--linha);background:transparent;color:var(--violeta)}
+.catalog-arrows button:disabled{opacity:.28;cursor:default}
+.catalog-arrows button:hover:enabled,.catalog-languages button:hover{border-color:var(--violeta)}
+.catalog-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:1179px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:849px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:559px){
+  :root{--catalog-row-gap:34px}
+  .catalog-grid{grid-template-columns:minmax(0,1fr)}
+  .catalog-card{width:100%;max-width:360px;margin-inline:auto}
+  .catalog-languages button{min-width:44px}
+  .catalog-section{padding-top:14px;padding-bottom:38px}
+  .catalog-section:last-child{padding-bottom:46px}
+  .catalog-heading{margin-bottom:22px}
+  .catalog-heading h2{font-size:1.75rem}
+  .books-sections{gap:0 20px;margin-top:-6px;margin-bottom:12px}
+}

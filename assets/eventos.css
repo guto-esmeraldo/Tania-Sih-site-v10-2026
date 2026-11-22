@@ -1,0 +1,11 @@
+/* Complementos para os acordeões nativos de eventos.html. */
+.year-trigger { list-style: none; cursor: pointer; font: inherit; }
+.year-trigger::-webkit-details-marker { display: none; }
+.year-trigger::marker { content: ""; }
+.year-trigger:focus-visible { outline: 3px solid var(--violeta); outline-offset: 5px; }
+.year-item[open] > .year-trigger .plus { display: none; }
+.year-item[open] > .year-trigger .minus { display: block; }
+.carousel-controls button[hidden], .photo-card img[hidden] { display: none; }
+.menu-close-icon { display: none; }
+.menu-button[aria-expanded=true] .menu-close-icon { display: block; }
+.menu-button[aria-expanded=true] .menu-open-icon { display: none; }

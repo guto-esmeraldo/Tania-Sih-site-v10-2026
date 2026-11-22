@@ -1,0 +1,80 @@
+/* Ajustes de composição. As cores e as fontes vêm de site.css. */
+.books-intro{padding:42px 0 30px;background-size:auto 140px}
+.books-intro h1{max-width:75%}
+.featured-book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:36px;align-items:center;padding:14px 0 70px;scroll-margin-top:28px}
+.book-art{min-width:0;align-self:center}
+.book-art img{width:100%;height:auto;max-width:320px;margin-inline:auto}
+.book-editions{min-width:0}
+.book-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;align-items:stretch}
+.book-track::-webkit-scrollbar{display:none}
+.book-track:focus-visible{outline:3px solid var(--violeta);outline-offset:5px}
+.book-edition{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;scroll-snap-align:start;scroll-snap-stop:always;padding:6px}
+.book-copy{min-width:0}
+.book-language{display:table;margin:0 0 17px;padding-bottom:4px;border-bottom:4px solid var(--amarelo-marca);font-size:.875rem;color:var(--violeta);letter-spacing:.035em}
+.book-copy h2{margin:0;color:var(--violeta-escuro);font:400 clamp(1.65rem,2.3vw,2rem)/1.23 'Playfair Display',Georgia,serif;overflow-wrap:break-word}
+.book-subtitle{margin:10px 0 0;color:var(--secundario);font-size:1rem}
+.book-authors{margin:9px 0 0;color:var(--violeta);font-size:.875rem}
+.book-review{margin:28px 0 0}
+.book-review blockquote{margin:0;font-size:1rem;line-height:1.65}
+.book-review blockquote p{margin:0}
+.book-review figcaption{margin-top:20px;color:var(--secundario);font-size:.875rem;line-height:1.5}
+.book-review figcaption strong{display:block;color:var(--violeta-escuro);font-weight:500;margin-bottom:6px}
+.book-review figcaption span{display:block}
+.book-cover{min-width:0;margin:0;text-align:center}
+.book-cover-link{display:block;width:min(100%,320px);margin-inline:auto}
+.book-cover-window{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:var(--cover-aspect,.6247139588);box-shadow:0 8px 26px rgba(65,35,79,.11);transition:box-shadow .2s}
+.book-cover-window img{position:absolute;width:var(--cover-scale,100%);max-width:none;height:auto;left:var(--cover-left,0);top:var(--cover-top,0)}
+.book-cover-link:hover .book-cover-window{box-shadow:0 10px 30px rgba(65,35,79,.2)}
+.book-cover figcaption{margin-top:13px;font-size:.875rem;line-height:1.45;color:var(--secundario)}
+.book-navigation[hidden]{display:none}
+.book-navigation{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--linha);margin:0;padding:0 0 20px}
+.book-selector{min-width:0;flex:1}
+.book-navigation-label{margin:0 0 10px;font-size:.875rem;color:var(--secundario)}
+.book-language-options{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.book-language-options button{min-height:44px;padding:8px 12px;font-size:.875rem;background:transparent;border:1px solid var(--linha);color:var(--violeta);flex-shrink:0;scroll-snap-align:start}
+.book-language-options button[aria-pressed=true]{background:var(--amarelo-marca);border-color:var(--amarelo-marca);color:var(--violeta-escuro)}
+.book-arrows{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.book-arrows button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:transparent;border:1px solid var(--linha);color:var(--violeta)}
+.book-arrows button:hover:enabled{background:var(--violeta-suave)}
+.book-arrows button:disabled{opacity:.3;cursor:default}
+.book-position{font-size:.875rem;color:var(--secundario);min-width:48px;text-align:center}
+.book-lightbox{width:min(600px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;background:var(--fundo);color:var(--texto);overflow:auto}
+.book-lightbox::backdrop{background:rgba(24,14,30,.84)}
+.book-lightbox-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--linha)}
+.book-lightbox-header p{margin:0;font-size:.875rem;line-height:1.45}
+.book-lightbox-close{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem;line-height:1;border:1px solid var(--linha);background:transparent;color:var(--violeta)}
+.book-lightbox-stage{padding:16px;display:flex;justify-content:center;align-items:center}
+.book-lightbox-window{width:min(100%,calc((100dvh - 150px) * var(--cover-aspect,.6247139588)));flex-shrink:0;box-shadow:none}
+.book-cover-window .book-lightbox-image{max-width:none;max-height:none}
+.book-copy h2:lang(zh){font-family:'Noto Sans CJK SC','Microsoft YaHei',Arial,sans-serif;font-size:1.8rem;line-height:1.5}
+.book-copy h2:lang(ar){font-family:'Noto Sans Arabic',Arial,sans-serif;line-height:1.5}
+.book-review{overflow-wrap:break-word}
+body.has-book-lightbox{overflow:hidden}
+.menu-close-icon{display:none}
+.menu-button[aria-expanded=true] .menu-close-icon{display:block}
+.menu-button[aria-expanded=true] .menu-open-icon{display:none}
+@media(max-width:1099px){
+  .featured-book{grid-template-columns:minmax(0,.65fr) minmax(0,2.35fr);gap:22px}
+  .book-edition{gap:24px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .book-copy h2{font-size:1.65rem}
+}
+@media(max-width:799px){
+  .books-intro{padding:30px 0 28px;background-size:auto 92px;background-position:right center}
+  .books-intro h1{max-width:65%}
+  .featured-book{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding:6px 0 44px}
+  .book-editions{order:0;width:100%}
+  .book-edition{display:flex;flex-direction:column;gap:26px;align-items:stretch;padding:6px}
+  .book-track{align-items:flex-start}
+  .book-edition{align-self:flex-start}
+  .book-cover{order:0}
+  .book-cover-link{width:min(72%,280px)}
+  .book-copy{order:1}
+  .book-language{margin-bottom:14px}
+  .book-copy h2{font-size:clamp(1.6rem,6vw,2rem)}
+  .book-review{margin-top:24px}
+  .book-review figcaption{margin-top:18px}
+  .book-art{display:none}
+  .book-navigation{align-items:stretch;flex-direction:column;gap:12px;padding:0 0 16px;order:-1}
+  .book-language-options{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#c6afce transparent;padding:4px 3px 8px}
+  .book-arrows{justify-content:flex-end}
+}
