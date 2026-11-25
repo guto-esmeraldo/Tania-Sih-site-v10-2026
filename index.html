@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Tania Sih</title>
-  <meta name="description" content="Honrarias, prêmios e certificações recebidos por Tania Sih.">
+  <meta name="description" content="Tania Sih.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/premios.css">
-  <script defer src="assets/premios.js"></script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
-  <a class="skip-link" href="#honrarias">Ir para as homenagens</a>
+  <!-- https://guto-esmeraldo.github.io/Tania-Sih-site-v10-2026/eventos -->
+  <a class="skip-link" href="#arquivo">Ir para os eventos</a>
   <header class="site-header" id="inicio">
     <div class="header-container">
       <a class="site-name" href="index.html">TANIA SIH</a>
@@ -22,10 +22,10 @@
         <svg class="menu-close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
       <nav class="menu-principal" id="menu-principal" aria-label="Navegação principal">
-        <a class="active" href="index.html">Início</a>
+        <a href="index.html">Início</a>
         <a href="livros.html">Livros</a>
-        <a href="#honrarias" aria-current="page">Prêmios e Certificações</a>
-        <a href="eventos.html">Participação em eventos</a>
+        <a href="premios.html">Prêmios e Certificações</a>
+        <a class="active" href="#arquivo" aria-current="page">Participação em eventos</a>
         <a href="https://iapo.org.br/" target="_blank" rel="noopener noreferrer">IAPO</a>
         <span class="menu-redes">
           <a class="menu-rede-social" href="https://www.instagram.com/dra.taniasih/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/images/ig-branco.png" width="30" height="30" alt=""></a>
@@ -34,21 +34,31 @@
       </nav>
     </div>
   </header>
-  <main>
-    <section class="intro awards-intro" aria-labelledby="page-title">
-      <div class="container">
-        <h1 id="page-title">TANIA SIH</h1>
-        <div class="intro-copy">
-          <p>A Profª. Drª. Tania Sih é um grande nome entre os profissionais mundiais da Otorrinolaringologia, tendo recebido honrarias de diversas instituições em diversos países por sua contribuição mundial no campo.</p>
-         
-        </div>
-      </div>
-    </section>
-    <section class="awards-archive container" id="honrarias" aria-labelledby="honrarias-title">
-      <h2 class="section-title" id="honrarias-title">h2</h2>
-      <div class="awards-list">
-        
-       
+
+   <main id="conteudo">
+    <section class="hero">
+      <div class="hero-losangos" aria-hidden="true"></div>
+
+      <div class="hero-conteudo">
+        <h1 class="fonte-display">Prof <sup>a</sup>. Tania Sih</h1>
+
+        <p class="hero-especialidade">
+          Otorrinolaringologista<br>
+          Adultos e Crianças
+        </p>
+
+        <p class="hero-apresentacao">
+          Referência na área de Otorrinolaringologia com mais de 30 anos
+          de atuação, a Profª Drª Tania Sih tem inúmeros livros publicados
+          e traduzidos em vários idiomas. Participou e organizou inúmeros
+          congressos e recebeu vários prêmios nacionais e internacionais.
+        </p>
+
+        <nav class="hero-links" aria-label="Destaques">
+          <a href="livros.html">Livros</a>
+          <a href="premios.html">Prêmios</a>
+          <a href="eventos.html">Eventos</a>
+        </nav>
       </div>
     </section>
   </main>

@@ -1,0 +1,131 @@
+/* ============================================================
+   TANIA SIH — ESTILOS EXCLUSIVOS DO <main> DA HOME
+   Não altera site.css, <header>, .intro nem <footer>
+   ============================================================ */
+
+main .hero {
+    --home-violeta: #6f3b82;
+    --home-violeta-escuro: #41234f;
+    --home-violeta-suave: #e7dbea;
+    --home-amarelo: #e4e86b;
+    --home-texto: #382d3c;
+
+    position: relative;
+    min-height: 650px;
+    overflow: hidden;
+    background-color: var(--home-violeta-suave);
+}
+
+main .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: url("../images/orquideas-topo-01-v2.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    opacity: 0.28;
+    pointer-events: none;
+}
+
+main .hero-losangos {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 55%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%);
+    background-size: 80px 80px;
+    pointer-events: none;
+}
+
+main .hero-conteudo {
+    position: relative;
+    z-index: 3;
+    width: min(1180px, calc(100% - 48px));
+    min-height: 650px;
+    margin-inline: auto;
+    padding: 70px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+main .hero-conteudo h1.fonte-display {
+    margin: 0;
+    font-family: "Bodoni Moda", Didot, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    font-size: clamp(3rem, 6.5vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--home-violeta);
+}
+
+main .hero-conteudo h1.fonte-display sup {
+    font-size: 0.55em;
+    line-height: 0;
+    vertical-align: super;
+}
+
+main .hero-especialidade {
+    width: min(100%, 780px);
+    margin: 18px 0 0;
+    padding: 6px 15px 7px;
+    font-family: "Playfair", "Playfair Display", Georgia, serif;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--home-amarelo);
+    background-color: var(--home-violeta);
+}
+
+main .hero-apresentacao {
+    max-width: 700px;
+    margin: 32px 0 0;
+    font-family: "Playfair", "Playfair Display", Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--home-texto);
+}
+
+main .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+main .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 20px;
+    background-color: var(--home-amarelo);
+    color: var(--home-violeta-escuro);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+main .hero-links a:hover {
+    transform: translateY(-2px);
+    background-color: #eef17f;
+}
+
+@media (max-width: 799px) {
+    main .hero-conteudo {
+        width: calc(100% - 36px);
+        padding: 50px 0;
+    }
+
+    main .hero-apresentacao {
+        font-size: 1.2rem;
+    }
+}

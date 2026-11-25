@@ -1,0 +1,364 @@
+/* ============================================================
+   TANIA SIH — ESTILOS GERAIS
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIÁVEIS
+   ============================================================ */
+
+
+
+:root {
+
+    /* ---------- CORES ---------- */
+
+    --violeta: #6f3b82;
+    --violeta-escuro: #41234f;
+    --violeta-suave: #e7dbea;
+
+    --amarelo: #e4e86b;
+    --rosa-claro: #e9b9df;
+
+    --fundo: #f7f1f6;
+    --branco: #ffffff;
+
+    --texto: #382d3c;
+    --texto-secundario: #756b78;
+
+    --linha: #ded4df;
+
+
+    /* ---------- TIPOGRAFIA ---------- */
+
+    /* Identidade: TANIA SIH */
+
+    --fonte-display:
+        "Bodoni Moda",
+        Didot,
+        "Times New Roman",
+        serif;
+
+
+    /* H1 e elementos editoriais */
+
+    --fonte-titulo:
+        "Playfair",
+        Georgia,
+        "Times New Roman",
+        serif;
+
+
+
+
+    /*
+       Interface e conteúdo.
+       Arial permanece provisória até a escolha
+       da sans-serif definitiva.
+    */
+
+    --fonte-interface:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+
+    /* ---------- LAYOUT ---------- */
+
+    --largura-site: 1180px;
+
+    --largura-foto: 280px;
+    --altura-foto: auto;
+}
+
+
+/* ============================================================
+   2. RESET BÁSICO
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    margin: 0;
+    background-color: var(--fundo);
+    color: var(--texto);
+
+    font-family: var(--fonte-interface);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+
+/* ============================================================
+   4. CONTAINER GERAL
+   ============================================================ */
+
+.container,
+.header-container {
+
+    width: min(
+        calc(100% - 48px),
+        var(--largura-site)
+    );
+
+    margin-inline: auto;
+}
+
+
+/* ============================================================
+   5. CABEÇALHO
+   ============================================================ */
+
+.site-header {
+
+    background-color: #79339c;
+
+    border-bottom: 1px solid var(--linha);
+}
+
+
+.header-container {
+
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+
+/* ============================================================
+   IDENTIDADE — TANIA SIH
+   ============================================================ */
+
+.site-name {
+
+    flex-shrink: 0;
+
+    color: var(--amarelo);
+
+    font-family: var(--fonte-display);
+    font-optical-sizing: auto;
+
+    font-size: 1.4rem;
+    font-weight: 600;
+
+    letter-spacing: 0.03em;
+    line-height: 1;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   MENU PRINCIPAL
+   ============================================================ */
+
+.menu-principal {
+
+    display: flex;
+    align-items: center;
+
+    gap: 32px;
+
+    font-family: var(--fonte-interface);
+}
+
+
+/* ---------- LINKS DE NAVEGAÇÃO ---------- */
+
+.menu-principal > a {
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    color: var(--amarelo);
+
+    font-size: 0.875rem;
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+/* ---------- SUBLINHADO ---------- */
+
+.menu-principal > a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: var(--rosa-claro);
+
+    transition: width 0.25s ease;
+}
+
+
+.menu-principal > a:hover::after,
+.menu-principal > a.ativo::after {
+
+    width: 100%;
+}
+
+
+/* ============================================================
+   REDES SOCIAIS NO MENU
+   ============================================================ */
+
+.menu-redes {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* ---------- LINKS DAS REDES ---------- */
+
+.menu-principal .menu-rede-social {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    text-decoration: none;
+}
+
+
+/* ---------- ÍCONES ---------- */
+
+.menu-rede-social img {
+
+    display: block;
+
+    width: 19px;
+    height: 19px;
+
+    object-fit: contain;
+
+    /*
+       Os arquivos originais são pretos.
+       O filtro os transforma em branco.
+    */
+
+    filter: invert(100%);
+
+    opacity: 0.9;
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.menu-rede-social:hover img {
+
+    opacity: 1;
+
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   13. RODAPÉ
+   ============================================================ */
+
+.site-footer {
+
+    padding: 45px 0;
+
+    border-top: 1px solid var(--linha);
+
+    color: var(--texto-secundario);
+
+    font-family: var(--fonte-interface);
+
+    font-size: 0.8rem;
+}
+
+
+.hero::before {
+    background-image: url("assets/images/orquideas-topo-01-v2.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    opacity: 0.28;
+}
+.hero::after {
+    background-image: none;
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE GLOBAL — TABLET
+   ============================================================ */
+
+@media (max-width: 800px) {
+
+    .container,
+    .header-container {
+        width: calc(100% - 32px);
+    }
+
+    .header-container {
+        min-height: 64px;
+    }
+
+    /* Temporário. Depois criaremos o menu mobile. */
+    .menu-principal {
+        display: none;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE GLOBAL — CELULAR
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .site-name {
+        font-size: 1.25rem;
+    }
+}
