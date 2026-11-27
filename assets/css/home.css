@@ -4,7 +4,7 @@
    ============================================================ */
 
 main .hero {
-    --home-violeta: #6f3b82;
+    --home-violeta: #79339C; /* #6f3b82 */
     --home-violeta-escuro: #41234f;
     --home-violeta-suave: #e7dbea;
     --home-amarelo: #e4e86b;
