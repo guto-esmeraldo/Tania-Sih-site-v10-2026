@@ -3,19 +3,19 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(../fonts/bodoni-moda-600.ttf) format('truetype');
+  src: url(../bodoni-moda-600.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Playfair Display';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(../fonts/playfair-display-400.ttf) format('truetype');
+  src: url(../playfair-display-400.ttf) format('truetype');
 }
 @font-face {
   font-family: 'Playfair Display';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(../fonts/playfair-display-500.ttf) format('truetype');
+  src: url(../playfair-display-500.ttf) format('truetype');
 }

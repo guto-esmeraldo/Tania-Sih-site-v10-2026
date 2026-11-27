@@ -58,6 +58,29 @@ body.has-book-lightbox{overflow:hidden}
   .book-edition{gap:24px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
   .book-copy h2{font-size:1.65rem}
 }
+.book-language-options {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.book-language-options::-webkit-scrollbar { display: none; }
+.book-language-options.has-fade-right {
+  mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+}
+.book-language-options.has-fade-left {
+  mask-image: linear-gradient(to right, transparent, #000 22px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22px);
+}
+.book-language-options.has-fade-left.has-fade-right {
+  mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
 @media(max-width:799px){
   .books-intro{padding:30px 0 28px;background-size:auto 92px;background-position:right center}
   .books-intro h1{max-width:65%}
