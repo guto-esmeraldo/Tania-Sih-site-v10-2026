@@ -1,4 +1,4 @@
-/* Complementos para os acordeões nativos de eventos.html. */
+/* Acordeões nativos (<details>) e controles auxiliares */
 .year-trigger { list-style: none; cursor: pointer; font: inherit; }
 .year-trigger::-webkit-details-marker { display: none; }
 .year-trigger::marker { content: ""; }
@@ -9,3 +9,72 @@
 .menu-close-icon { display: none; }
 .menu-button[aria-expanded=true] .menu-close-icon { display: block; }
 .menu-button[aria-expanded=true] .menu-open-icon { display: none; }
+
+/* Vídeos esporádicos no carrossel (HTML5 <video> e Vimeo sob demanda) */
+.photo-card.is-wide {
+  flex-basis: min(460px, 84vw);
+  width: min(460px, 84vw);
+  aspect-ratio: 16 / 9;
+  align-self: center; 
+}
+
+.photo-card video,
+.photo-card iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #140e18;
+}
+
+.photo-card video {
+  object-fit: cover;
+}
+
+.video-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(20, 14, 24, 0.72);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.photo-card[data-playing="true"] .video-badge {
+  opacity: 0;
+}
+
+.vimeo-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #140e18;
+  cursor: pointer;
+}
+
+.vimeo-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(91, 45, 110, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vimeo-trigger:hover::after,
+.vimeo-trigger:focus-visible::after {
+  transform: scale(1.08);
+  background-color: var(--violeta);
+}
