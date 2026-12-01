@@ -18,7 +18,7 @@
       const active = btn.dataset.year === year;
       btn.classList.toggle('selected', active);
       if (active) btn.setAttribute('aria-current', 'true');
-      else btn.removeAttribute('aria-current'); 
+      else btn.removeAttribute('aria-current');
     });
   }
 
@@ -55,6 +55,9 @@
     item.addEventListener('toggle', () => {
       if (item.open) {
         setSelectedYear(item.dataset.year);
+        item.querySelectorAll('[data-event-gallery]').forEach(gallery => {
+          gallery._render?.();
+        });
       } else {
         pauseMediaInside(item);
       }
@@ -118,6 +121,8 @@
 
     if (!track.id) track.id = `galeria-evento-${idx + 1}`;
     let current = 0;
+    let isProgrammaticScroll = false;
+    let scrollUnlockTimer = null;
 
     cards.forEach(card => {
       const img = card.querySelector('img');
@@ -130,37 +135,78 @@
       img.addEventListener('error', markError, { once: true });
     });
 
+    function getMetrics() {
+      const baseLeft = cards[0].offsetLeft;
+      const step = cards.length > 1 ? cards[1].offsetLeft - baseLeft : track.clientWidth;
+      const visibleCount = step > 0
+        ? Math.max(1, Math.min(cards.length, Math.round(track.clientWidth / step)))
+        : 1;
+      const maxIndex = Math.max(0, cards.length - visibleCount);
+      return { baseLeft, visibleCount, maxIndex };
+    }
+
+    function pauseOffscreenMedia(firstVisible, lastVisible) {
+      cards.forEach((card, i) => {
+        if (i < firstVisible || i > lastVisible) {
+          pauseMediaInside(card);
+        }
+      });
+    }
+
     function render() {
+      const { visibleCount, maxIndex } = getMetrics();
+      if (current > maxIndex) current = maxIndex;
+
+      const lastVisible = Math.min(cards.length - 1, current + visibleCount - 1);
       const total = String(cards.length).padStart(2, '0');
-      const active = String(current + 1).padStart(2, '0');
-      if (countEl) countEl.innerHTML = `${active} <span>/ ${total}</span>`;
-      if (prev) prev.disabled = current === 0;
-      if (next) next.disabled = current >= cards.length - 1;
+      const firstStr = String(current + 1).padStart(2, '0');
+      const lastStr = String(lastVisible + 1).padStart(2, '0');
+
+      if (countEl) {
+        countEl.innerHTML = visibleCount > 1
+          ? `${firstStr}–${lastStr} <span>/ ${total}</span>`
+          : `${firstStr} <span>/ ${total}</span>`;
+      }
+      if (prev) prev.disabled = current <= 0;
+      if (next) next.disabled = current >= maxIndex;
     }
 
     function go(index) {
-      const nextIndex = Math.max(0, Math.min(cards.length - 1, index));
-      if (nextIndex !== current) pauseMediaInside(gallery);
+      const { baseLeft, visibleCount, maxIndex } = getMetrics();
+      const nextIndex = Math.max(0, Math.min(maxIndex, index));
       current = nextIndex;
-      const targetLeft = cards[current].offsetLeft - track.offsetLeft;
+
+      pauseOffscreenMedia(current, current + visibleCount - 1);
+
+      const targetLeft = cards[current].offsetLeft - baseLeft;
+      isProgrammaticScroll = true;
+      clearTimeout(scrollUnlockTimer);
+      scrollUnlockTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, 450);
+
       track.scrollTo({ left: targetLeft, behavior: 'smooth' });
       render();
     }
 
     function syncFromScroll() {
+      if (isProgrammaticScroll) return;
+      const { baseLeft, visibleCount, maxIndex } = getMetrics();
       const scrollPos = track.scrollLeft;
       let closest = 0;
       let minDist = Infinity;
-      cards.forEach((card, i) => {
-        const dist = Math.abs((card.offsetLeft - track.offsetLeft) - scrollPos);
+
+      for (let i = 0; i <= maxIndex; i += 1) {
+        const dist = Math.abs((cards[i].offsetLeft - baseLeft) - scrollPos);
         if (dist < minDist) {
           minDist = dist;
           closest = i;
         }
-      });
+      }
+
       if (closest !== current) {
-        pauseMediaInside(gallery);
         current = closest;
+        pauseOffscreenMedia(current, current + visibleCount - 1);
         render();
       }
     }
@@ -168,12 +214,17 @@
     prev?.addEventListener('click', () => go(current - 1));
     next?.addEventListener('click', () => go(current + 1));
     track.addEventListener('scroll', syncFromScroll, { passive: true });
+    track.addEventListener('scrollend', () => {
+      isProgrammaticScroll = false;
+      clearTimeout(scrollUnlockTimer);
+    });
     track.addEventListener('keydown', event => {
+      const { maxIndex } = getMetrics();
       const target = {
         ArrowLeft: current - 1,
         ArrowRight: current + 1,
         Home: 0,
-        End: cards.length - 1
+        End: maxIndex
       }[event.key];
       if (target !== undefined) {
         event.preventDefault();
@@ -181,6 +232,7 @@
       }
     });
 
+    gallery._render = render;
     new ResizeObserver(render).observe(track);
     render();
   });
